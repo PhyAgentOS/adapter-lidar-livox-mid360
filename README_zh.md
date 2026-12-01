@@ -1,6 +1,32 @@
-[English](README.md) | 简体中文
-
 # Mid-360 采集
+
+[English](README.md) | [简体中文](README_zh.md)
+
+## 节点接口与接线
+
+将 Livox 的 ROS 2 驱动接入 Dora。激光惯性里程计可同时订阅点云和 IMU 两路数据。
+
+| 运行入口 | 输入 | 输出 | 常见上游类型 | 常见下游类型 |
+| --- | --- | --- | --- | --- |
+| `livox_mid360` | `tick`, `finish` | `point_cloud`, `imu`, `status` | 传感器 / 定时器 | 状态估计 / 调用方 |
+
+命令定义 · [pyproject.toml](pyproject.toml) (`livox_mid360`)
+
+端口定义 · [interfaces.md](docs/interfaces.md) · [codec.py](src/forge_devices_livox_mid360/codec.py) · [node.py](src/forge_devices_livox_mid360/node.py)
+
+示例接线
+
+- [examples/dataflow.yaml](examples/dataflow.yaml) — `dora/timer/millis/20` → `livox_mid360/tick`
+
+### Endpoint 注册与 Tool 映射
+
+本仓节点通过 Dora 端口接入，未注册 Forge ToolEndpoint。
+
+### 版本适用范围
+
+| 分支 | 运行环境 | 对应版本源码 |
+| --- | --- | --- |
+| `main` | Forge 2.x | [pyproject.toml](pyproject.toml) · [接口实现](src/forge_devices_livox_mid360/node.py) |
 
 ## BREAKING CHANGE: Forge 2.x / Dora 1.x migration
 
