@@ -1,6 +1,32 @@
+# Livox Mid-360 acquisition
+
 [English](README.md) | [简体中文](README_zh.md)
 
-# Livox Mid-360 acquisition
+## Node interfaces and wiring
+
+Bridge the Livox ROS 2 driver to Dora. A LiDAR-inertial odometry node can consume the point cloud and IMU streams together.
+
+| Entry point | Inputs | Outputs | Typical upstream | Typical downstream |
+| --- | --- | --- | --- | --- |
+| `livox_mid360` | `tick`, `finish` | `point_cloud`, `imu`, `status` | sensor / timer | estimation / caller |
+
+Declared commands · [pyproject.toml](pyproject.toml) (`livox_mid360`)
+
+Port definitions · [interfaces.md](docs/interfaces.md) · [codec.py](src/forge_devices_livox_mid360/codec.py) · [node.py](src/forge_devices_livox_mid360/node.py)
+
+Example connections
+
+- [examples/dataflow.yaml](examples/dataflow.yaml) — `dora/timer/millis/20` → `livox_mid360/tick`
+
+### Endpoints and Tool bindings
+
+This node has no Forge ToolEndpoint registration. Its Dora ports are the integration surface.
+
+### Version lines
+
+| Branch | Runtime family | Source for this line |
+| --- | --- | --- |
+| `main` | Forge 2.x | [pyproject.toml](pyproject.toml) · [interface](src/forge_devices_livox_mid360/node.py) |
 
 ## BREAKING CHANGE: Forge 2.x / Dora 1.x migration
 
